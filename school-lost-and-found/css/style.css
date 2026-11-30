@@ -1,0 +1,92 @@
+/* Design system: a campus property office. Tags, stamps and claim stubs. */
+:root {
+  --burgundy: #5c0f1f;
+  --wine: #3b0813;
+  --red: #a4161a;
+  --red-dark: #7f0f13;
+  --gold: #d4a72c;
+  --gold-soft: #f8ecc4;
+  --paper: #f6f4f1;
+  --white: #fff;
+  --ink: #221a1b;
+  --muted: #665c5c;
+  --line: #e4ddd6;
+  --lift: 0 1px 2px rgba(59, 8, 19, .06), 0 10px 28px -14px rgba(59, 8, 19, .28);
+  --display: 'Bricolage Grotesque', 'Source Sans 3', system-ui, sans-serif;
+  --font: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@view-transition { navigation: auto; }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.55 var(--font); }
+h1, h2 { font-family: var(--display); color: var(--burgundy); line-height: 1.08; letter-spacing: -.015em; margin: 0 0 .75rem; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); font-weight: 800; }
+h2 { font-size: 1.35rem; font-weight: 700; }
+a { color: var(--red); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.icon { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+[data-icon] { display: inline-flex; }
+
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; position: sticky; top: 0; z-index: 5;
+  padding: .7rem 1.5rem; background: var(--white); border-bottom: 3px solid var(--gold); }
+.brand { display: flex; align-items: center; gap: .6rem; color: var(--burgundy); font: 800 1.2rem var(--display); text-decoration: none; }
+.brand img { width: 34px; height: 34px; }
+
+.button { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 2.75rem;
+  padding: .55rem 1.25rem; border: 2px solid var(--red); border-radius: 999px; background: var(--red); color: var(--white);
+  font: 700 1rem var(--font); text-decoration: none; cursor: pointer; transition: transform .15s, background-color .15s, box-shadow .15s; }
+.button:hover { background: var(--red-dark); border-color: var(--red-dark); box-shadow: var(--lift); }
+.button:active { transform: translateY(1px); }
+.button:disabled { opacity: .45; cursor: default; box-shadow: none; }
+.button--quiet { background: transparent; color: var(--red); border-color: #d9b3b4; }
+.button--quiet:hover { background: #fbeeee; border-color: var(--red); }
+.button--gold { background: var(--gold); border-color: var(--gold); color: var(--wine); }
+.button--gold:hover { background: #e5bb45; border-color: #e5bb45; }
+.button--ghost { background: transparent; border-color: rgba(255,255,255,.55); color: var(--white); }
+.button--ghost:hover { background: rgba(255,255,255,.12); border-color: var(--white); }
+
+input, select, textarea { font: 1rem var(--font); color: var(--ink); }
+input:not([type=checkbox]):not([type=radio]), select, textarea { width: 100%; min-width: 0; min-height: 2.9rem;
+  padding: .6rem .8rem; border: 1.5px solid #bdb3ae; border-radius: 10px; background: var(--white); transition: border-color .15s, box-shadow .15s; }
+input:focus, select:focus, textarea:focus { border-color: var(--burgundy); box-shadow: 0 0 0 4px var(--gold-soft); outline: 2px solid transparent; }
+textarea { resize: vertical; }
+input[type=radio], input[type=checkbox] { accent-color: var(--red); }
+
+.message { padding: .85rem 1.1rem; border-radius: 12px; border: 1.5px solid; margin: 0 0 1rem; font-weight: 600; animation: drop .25s ease-out; }
+.message--error { background: #fdf0f0; border-color: #e2a9ab; color: var(--red-dark); }
+.message--success { background: #edf7ee; border-color: #a8d3ab; color: #1c5a21; }
+@keyframes drop { from { opacity: 0; transform: translateY(-6px); } }
+
+/* Property tag: cut corners and an eyelet. */
+.tag { --notch: 1.2rem; position: relative; background: var(--white); color: var(--ink); padding: 1.1rem 1rem 1.1rem 3rem;
+  clip-path: polygon(var(--notch) 0, 100% 0, 100% 100%, var(--notch) 100%, 0 calc(100% - var(--notch)), 0 var(--notch)); }
+.tag::before { content: ''; position: absolute; left: 1rem; top: calc(50% - .55rem); width: 1.1rem; height: 1.1rem;
+  border-radius: 50%; background: var(--paper); border: 3px solid var(--gold); }
+
+/* Statuses look like office rubber stamps. */
+.status { display: inline-block; white-space: nowrap; font: 700 .85rem/1.2 var(--display); padding: .28rem .65rem;
+  border: 2px solid currentColor; border-radius: 6px; box-shadow: inset 0 0 0 2px var(--white), inset 0 0 0 3px currentColor; background: var(--white); transform: rotate(-2deg); }
+.status--lost { color: #9c1418; }
+.status--found { color: #1a4f96; }
+.status--pending { color: #7a5600; }
+.status--claimed { color: #1f6a27; }
+.status--archived { color: #55504f; }
+
+.steps-track { display: flex; list-style: none; padding: 0; margin: 1rem 0; counter-reset: step; }
+.steps-track li { flex: 1; position: relative; text-align: center; font-size: .9rem; color: var(--muted); counter-increment: step; }
+.steps-track li::before { content: counter(step); display: grid; place-items: center; width: 2rem; height: 2rem; margin: 0 auto .35rem;
+  position: relative; z-index: 1; border-radius: 50%; background: var(--white); border: 2px solid var(--line); font-weight: 700; }
+.steps-track li:not(:first-child)::after { content: ''; position: absolute; top: calc(1rem - 1px); right: 50%; width: 100%; height: 3px; background: var(--line); }
+.steps-track li.is-done { color: var(--ink); }
+.steps-track li.is-done::before { content: '✓'; background: var(--burgundy); border-color: var(--burgundy); color: var(--gold); }
+.steps-track li.is-done::after, .steps-track li.is-now::after { background: var(--burgundy); }
+.steps-track li.is-now { color: var(--burgundy); font-weight: 700; }
+.steps-track li.is-now::before { border-color: var(--gold); background: var(--gold-soft); box-shadow: 0 0 0 4px rgba(212,167,44,.25); }
+.steps-track.is-stopped li.is-now::before { content: '×'; border-color: var(--red); background: #fdf0f0; color: var(--red); box-shadow: none; }
+
+.site-footer { padding: 2rem 1.5rem; text-align: center; color: var(--muted); font-size: .9rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  @view-transition { navigation: none; }
+}

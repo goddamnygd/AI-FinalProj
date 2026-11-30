@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report item | School Lost and Found</title>
+  <link rel="icon" href="../assets/icons/tag.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/items.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script type="module" src="../js/report-item.js"></script>
+  <script type="module" src="../js/decorate.js"></script>
+</head>
+<body>
+<div class="app">
+  <nav class="sidebar" id="sidebar" aria-label="Main"></nav>
+  <div class="main">
+    <header class="topbar">
+      <button class="button button--quiet" id="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button>
+      <div class="user">
+        <div><strong id="user-name"></strong><small id="user-role"></small></div>
+        <button class="button button--quiet" id="logout" type="button">Log out</button>
+      </div>
+    </header>
+    <p id="message" role="alert" hidden></p>
+    <main class="content">
+      <h1>Report an item</h1>
+      <form class="panel form" id="report-form">
+        <fieldset>
+          <legend>What happened?</legend>
+          <label class="choice"><input type="radio" name="reportType" value="lost" required><span data-icon="search"></span> I lost something</label>
+          <label class="choice"><input type="radio" name="reportType" value="found"><span data-icon="found"></span> I found something</label>
+        </fieldset>
+        <p class="hint" id="type-hint"></p>
+        <label>Item name<input name="name" minlength="2" maxlength="100" required></label>
+        <label>Category<select name="category" required><option value="">Choose a category</option></select></label>
+        <label>Date lost or found<input type="date" name="eventDate" required></label>
+        <label>Location<input name="location" minlength="2" maxlength="200" required></label>
+        <label>Public description<small>Everyone can see this. Leave out details that prove ownership.</small>
+          <textarea name="description" rows="3" minlength="5" maxlength="2000" required></textarea></label>
+        <label>Hidden details<small>Only you and school staff see this: scratches, contents, initials.</small>
+          <textarea name="hiddenMarks" rows="2" maxlength="1000"></textarea></label>
+        <label>Serial number<small>Optional, kept private</small><input name="serialNo" maxlength="100"></label>
+        <label id="storage-field" hidden>Where it is stored<input name="storageLocation" maxlength="200"></label>
+        <label>Photos<small>Up to <span id="photo-limit">3</span> (JPG, PNG or WebP). Cover names, ID numbers and faces.</small>
+          <input type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple></label>
+        <button class="button" type="submit">Submit report</button>
+      </form>
+    </main>
+    <footer class="site-footer">A student project. Not an official product of Lyceum of the Philippines University.</footer>
+  </div>
+</div>
+</body>
+</html>

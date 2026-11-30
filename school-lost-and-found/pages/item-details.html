@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Item details | School Lost and Found</title>
+  <link rel="icon" href="../assets/icons/tag.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/items.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script type="module" src="../js/item-details.js"></script>
+  <script type="module" src="../js/decorate.js"></script>
+</head>
+<body>
+<div class="app">
+  <nav class="sidebar" id="sidebar" aria-label="Main"></nav>
+  <div class="main">
+    <header class="topbar">
+      <button class="button button--quiet" id="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button>
+      <div class="user">
+        <div><strong id="user-name"></strong><small id="user-role"></small></div>
+        <button class="button button--quiet" id="logout" type="button">Log out</button>
+      </div>
+    </header>
+    <p id="message" role="alert" hidden></p>
+    <main class="content">
+            <article class="panel details" id="details" hidden>
+        <header><h1 id="name"></h1><span id="badge"></span></header>
+        <div class="photos" id="photos"></div>
+        <p id="description"></p>
+        <dl id="facts"></dl>
+        <section id="private" hidden><h2>Private details</h2><dl id="private-facts"></dl></section>
+        <section id="review" hidden>
+          <h2>Staff review</h2>
+          <label>Note to the reporter<small>Required when rejecting</small><textarea id="review-note" rows="2" maxlength="500"></textarea></label>
+          <button class="button" id="approve" type="button">Approve post</button>
+          <button class="button button--quiet" id="reject" type="button">Reject post</button>
+        </section>
+        <div class="actions">
+          <a class="button button--quiet" id="edit" hidden>Edit report</a>
+          <button class="button" id="recovered" type="button" hidden>Mark as recovered</button>
+          <button class="button button--quiet" id="archive" type="button" hidden>Archive</button>
+          <button class="button button--quiet" id="restore" type="button" hidden>Restore from archive</button>
+        </div>
+        <p class="hint" id="claim-status" hidden></p>
+        <form id="claim-form" class="form" hidden>
+          <h2>Claim this item</h2>
+          <label>Proof of ownership<small>Describe details not shown above: marks, contents, serial number.</small>
+            <textarea name="proof" rows="3" minlength="10" maxlength="2000" required></textarea></label>
+          <label>Proof photo<small>Optional, for example a receipt or an older photo. Hide ID numbers.</small>
+            <input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>
+          <button class="button" type="submit">Submit claim</button>
+        </form>
+        <form id="response-form" class="form" hidden>
+          <h2>I found this</h2>
+          <label>Message<small>Say where and when you found it. Take the item to the school office.</small>
+            <textarea name="message" rows="3" minlength="5" maxlength="1000" required></textarea></label>
+          <button class="button" type="submit">Send message</button>
+        </form>
+        <section id="responses-section" hidden><h2>Messages from finders</h2><ul class="list" id="responses"></ul></section>
+        <section id="history-section" hidden><h2>History</h2><ul class="list" id="history"></ul></section>
+      </article>
+    </main>
+    <footer class="site-footer">A student project. Not an official product of Lyceum of the Philippines University.</footer>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My reports | School Lost and Found</title>
+  <link rel="icon" href="../assets/icons/tag.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/items.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script type="module" src="../js/items-list.js"></script>
+  <script type="module" src="../js/decorate.js"></script>
+</head>
+<body data-mode="mine">
+<div class="app">
+  <nav class="sidebar" id="sidebar" aria-label="Main"></nav>
+  <div class="main">
+    <header class="topbar">
+      <button class="button button--quiet" id="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button>
+      <div class="user">
+        <div><strong id="user-name"></strong><small id="user-role"></small></div>
+        <button class="button button--quiet" id="logout" type="button">Log out</button>
+      </div>
+    </header>
+    <p id="message" role="alert" hidden></p>
+    <main class="content">
+      <h1>My reports</h1>
+      <form class="filters panel" id="filters" role="search">
+        <label class="filters__search">Search<input type="search" name="q" placeholder="Name or description"></label>
+        <label>Category<select name="category"><option value="">All categories</option></select></label>
+        <label>Status<select name="status"></select></label>
+        <label>From<input type="date" name="from"></label>
+        <label>To<input type="date" name="to"></label>
+        <label>Sort<select name="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
+        <button class="button" type="submit">Search</button>
+      </form>
+      <p id="summary" aria-live="polite"></p>
+      <ul class="cards" id="results"></ul>
+      <nav class="pager" aria-label="Pages">
+        <button class="button button--quiet" id="previous" type="button">Previous</button>
+        <button class="button button--quiet" id="next" type="button">Next</button>
+      </nav>
+    </main>
+    <footer class="site-footer">A student project. Not an official product of Lyceum of the Philippines University.</footer>
+  </div>
+</div>
+</body>
+</html>

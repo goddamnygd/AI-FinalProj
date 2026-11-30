@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activity logs | School Lost and Found</title>
+  <link rel="icon" href="../assets/icons/tag.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/items.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script type="module" src="../js/logs.js"></script>
+  <script type="module" src="../js/decorate.js"></script>
+</head>
+<body>
+<div class="app">
+  <nav class="sidebar" id="sidebar" aria-label="Main"></nav>
+  <div class="main">
+    <header class="topbar">
+      <button class="button button--quiet" id="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button>
+      <div class="user">
+        <div><strong id="user-name"></strong><small id="user-role"></small></div>
+        <button class="button button--quiet" id="logout" type="button">Log out</button>
+      </div>
+    </header>
+    <p id="message" role="alert" hidden></p>
+    <main class="content">
+      <h1>Activity logs</h1>
+      <form class="filters panel" id="filters">
+        <label>Type<select name="type"><option value="">All</option><option value="items">Items</option>
+          <option value="claim_requests">Claims</option><option value="found_responses">Finder messages</option>
+          <option value="profiles">Accounts</option><option value="categories">Categories</option>
+          <option value="system_settings">Settings</option></select></label>
+        <label>From<input type="date" name="from"></label>
+        <label>To<input type="date" name="to"></label>
+        <button class="button" type="submit">Filter</button>
+      </form>
+      <div class="table-wrap panel"><table><thead><tr><th scope="col">When</th><th scope="col">Who</th><th scope="col">Action</th><th scope="col">Record</th><th scope="col">Details</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <p id="summary" aria-live="polite"></p>
+      <nav class="pager" aria-label="Pages">
+        <button class="button button--quiet" id="previous" type="button">Previous</button>
+        <button class="button button--quiet" id="next" type="button">Next</button>
+      </nav>
+    </main>
+    <footer class="site-footer">A student project. Not an official product of Lyceum of the Philippines University.</footer>
+  </div>
+</div>
+</body>
+</html>

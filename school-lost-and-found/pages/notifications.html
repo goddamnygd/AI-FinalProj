@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notifications | School Lost and Found</title>
+  <link rel="icon" href="../assets/icons/tag.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/items.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script type="module" src="../js/notifications-page.js"></script>
+  <script type="module" src="../js/decorate.js"></script>
+</head>
+<body>
+<div class="app">
+  <nav class="sidebar" id="sidebar" aria-label="Main"></nav>
+  <div class="main">
+    <header class="topbar">
+      <button class="button button--quiet" id="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button>
+      <div class="user">
+        <div><strong id="user-name"></strong><small id="user-role"></small></div>
+        <button class="button button--quiet" id="logout" type="button">Log out</button>
+      </div>
+    </header>
+    <p id="message" role="alert" hidden></p>
+    <main class="content">
+      <h1>Notifications</h1>
+      <label class="claim-filter">Show
+        <select id="show"><option value="">All</option><option value="unread">Unread only</option></select></label>
+      <p class="actions"><button class="button button--quiet" id="mark-all" type="button">Mark all read</button></p>
+      <p id="summary" aria-live="polite"></p>
+      <ul class="list panel notes" id="rows"></ul>
+      <nav class="pager" aria-label="Pages">
+        <button class="button button--quiet" id="previous" type="button">Previous</button>
+        <button class="button button--quiet" id="next" type="button">Next</button>
+      </nav>
+    </main>
+    <footer class="site-footer">A student project. Not an official product of Lyceum of the Philippines University.</footer>
+  </div>
+</div>
+</body>
+</html>

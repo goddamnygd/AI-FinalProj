@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | School Lost and Found</title>
+  <link rel="icon" href="../assets/icons/tag.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/items.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script type="module" src="../js/dashboard.js"></script>
+  <script type="module" src="../js/decorate.js"></script>
+</head>
+<body>
+<div class="app">
+  <nav class="sidebar" id="sidebar" aria-label="Main"></nav>
+  <div class="main">
+    <header class="topbar">
+      <button class="button button--quiet" id="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button>
+      <div class="user">
+        <div><strong id="user-name"></strong><small id="user-role"></small></div>
+        <button class="button button--quiet" id="logout" type="button">Log out</button>
+      </div>
+    </header>
+    <p id="message" role="alert" hidden></p>
+    <main class="content">
+      <header class="welcome">
+        <div><h1 id="greeting">Dashboard</h1><p>What happened today?</p></div>
+        <div class="welcome__actions">
+          <a class="button button--gold" href="report-item.html?type=lost">I lost something</a>
+          <a class="button button--ghost" href="report-item.html?type=found">I found something</a>
+        </div>
+      </header>
+      <section aria-label="My summary"><ul class="tags" id="my-counts"></ul></section>
+      <section id="school-section" hidden><h2>Across the school</h2><ul class="tags" id="school-counts"></ul>
+        <p class="actions"><a class="button" href="found-items.html?status=review">Review posts</a>
+          <a class="button button--quiet" href="claims.html">Decide claims</a></p></section>
+      <div class="columns">
+        <section class="panel"><header><h2>My recent reports</h2></header><ul class="list" id="my-items"></ul></section>
+        <section class="panel"><header><h2>Notifications</h2><button class="button button--quiet" id="mark-read" type="button" hidden>Mark all read</button></header><ul class="list" id="notifications"></ul><p><a href="notifications.html">See all notifications</a></p></section>
+        <section class="panel"><header><h2>Newly listed items</h2></header><ul class="list" id="listings"></ul></section>
+      </div>
+    </main>
+    <footer class="site-footer">A student project. Not an official product of Lyceum of the Philippines University.</footer>
+  </div>
+</div>
+</body>
+</html>

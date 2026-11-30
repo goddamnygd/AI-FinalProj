@@ -1,0 +1,48 @@
+/* ---------- Landing: the tag rail ---------- */
+.hero { position: relative; overflow: hidden; background: var(--wine); color: var(--white);
+  background-image: radial-gradient(rgba(212,167,44,.16) 1.5px, transparent 1.6px); background-size: 26px 26px; }
+.hero__inner { max-width: 1180px; margin: auto; padding: 4.5rem 1.5rem 0; text-align: center; }
+.hero h1 { color: var(--white); font-size: clamp(2.8rem, 7.5vw, 5.8rem); line-height: .98; letter-spacing: -.035em; max-width: 16ch; margin-inline: auto; text-wrap: balance; }
+.hero p { font-size: 1.25rem; max-width: 34rem; margin: 1.25rem auto 1.75rem; color: #f3dfe2; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; }
+.rail { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(.5rem, 2vw, 1.5rem);
+  max-width: 920px; margin: 3.5rem auto 0; padding: 0 0 4rem; border-top: 6px solid var(--gold); }
+.rail li { display: flex; flex-direction: column; align-items: center; transform-origin: top center; animation: swing 3.2s ease-out both; }
+.rail li::before { content: ''; width: 2px; height: var(--string, 3rem); background: var(--gold); }
+.rail span { display: grid; justify-items: center; gap: .6rem; width: 100%; padding: 2.1rem .4rem 1.1rem; position: relative;
+  background: var(--white); color: var(--burgundy); font: 700 1rem/1.15 var(--display); box-shadow: 0 18px 30px -12px rgba(0,0,0,.55);
+  clip-path: polygon(22% 0, 78% 0, 100% 15%, 100% 100%, 0 100%, 0 15%); }
+.rail span::before { content: ''; position: absolute; top: .55rem; width: .85rem; height: .85rem; border-radius: 50%; background: var(--wine); border: 3px solid var(--gold); }
+.rail .icon { width: 2.4rem; height: 2.4rem; stroke-width: 1.4; color: var(--red); }
+.rail li:nth-child(1) { --string: 2rem; animation-delay: .05s; }
+.rail li:nth-child(2) { --string: 4.5rem; animation-delay: .2s; }
+.rail li:nth-child(3) { --string: 2.8rem; animation-delay: .1s; }
+.rail li:nth-child(4) { --string: 5rem; animation-delay: .3s; }
+.rail li:nth-child(5) { --string: 2.2rem; animation-delay: .15s; }
+.rail li:hover { animation: sway 1.4s ease-in-out; }
+@keyframes swing { 0% { transform: rotate(9deg); } 18% { transform: rotate(-7deg); } 36% { transform: rotate(5deg); }
+  54% { transform: rotate(-3deg); } 72% { transform: rotate(1.5deg); } 100% { transform: rotate(0); } }
+@keyframes sway { 25% { transform: rotate(4deg); } 60% { transform: rotate(-3deg); } }
+
+.how { max-width: 1040px; margin: 4rem auto; padding: 0 1.5rem; }
+.how h2 { font-size: 2rem; text-align: center; margin-bottom: 2rem; }
+.how ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; counter-reset: how; }
+.how li { counter-increment: how; background: var(--white); border-radius: 18px; padding: 1.5rem; box-shadow: var(--lift); }
+.how li::before { content: counter(how); display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: 1rem; border-radius: 50%;
+  background: var(--gold); color: var(--wine); font: 800 1.4rem var(--display); }
+.how strong { display: block; font: 700 1.25rem var(--display); color: var(--burgundy); margin-bottom: .35rem; }
+
+/* ---------- Log in, register, reset ---------- */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); min-height: calc(100vh - 62px); }
+.split__aside { background: var(--wine); color: var(--white); display: grid; place-content: center; justify-items: center; gap: 2rem; padding: 3rem 2rem;
+  background-image: radial-gradient(rgba(212,167,44,.16) 1.5px, transparent 1.6px); background-size: 26px 26px; }
+.big-tag { width: min(17rem, 100%); padding: 3.5rem 1.5rem 2rem; position: relative; text-align: center; background: var(--white); color: var(--ink);
+  clip-path: polygon(20% 0, 80% 0, 100% 12%, 100% 100%, 0 100%, 0 12%); transform-origin: top center; animation: swing 3.2s ease-out both; }
+.big-tag::before { content: ''; position: absolute; top: 1rem; left: calc(50% - .75rem); width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--wine); border: 4px solid var(--gold); }
+.big-tag strong { display: block; font: 800 1.6rem/1.1 var(--display); color: var(--burgundy); margin-bottom: .75rem; }
+.auth { align-self: center; justify-self: center; width: min(28rem, calc(100% - 2rem)); margin: 2rem 0; padding: 2.25rem;
+  background: var(--white); border-radius: 20px; box-shadow: var(--lift); }
+.auth form { display: grid; gap: 1rem; }
+.auth label { display: grid; gap: .3rem; font-weight: 700; }
+.auth small { font-weight: 400; color: var(--muted); }
+.auth .button { width: 100%; margin-top: .25rem; }

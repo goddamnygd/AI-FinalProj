@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register | School Lost and Found</title>
+  <link rel="icon" href="assets/icons/tag.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/decorate.js"></script>
+</head>
+<body data-page="register">
+<header class="topbar"><a class="brand" href="index.html"><img src="assets/icons/tag.svg" alt="">School Lost and Found</a></header>
+<div class="split">
+<aside class="split__aside"><div class="big-tag"><strong>Join your campus</strong>One account for reporting, searching and claiming.</div></aside>
+<main class="auth">
+  <h1 id="heading">Create an account</h1>
+  <p id="message" role="alert" hidden></p>
+  <form id="register-form">
+    <label>Full name<input name="fullName" autocomplete="name" maxlength="120" required></label>
+    <label>School ID number<small>Optional</small><input name="schoolId" maxlength="40"></label>
+    <label>Email<input type="email" name="email" autocomplete="email" required></label>
+    <label>Password<input type="password" name="password" autocomplete="new-password" required minlength="8"></label>
+    <label>Confirm password<input type="password" name="confirm" autocomplete="new-password" required></label>
+    <button class="button" type="submit">Create account</button>
+  </form>
+  <p>Already registered? <a href="login.html">Log in</a></p>
+</main>
+</div>
+<footer class="site-footer">A student project. Not an official product of Lyceum of the Philippines University.</footer>
+</body>
+</html>
